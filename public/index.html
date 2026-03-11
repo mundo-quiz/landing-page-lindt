@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Experiência Premium - Maison du Chocolat</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brown: '#4A2C2A',
+                        gold: '#D4AF37',
+                        lightGold: '#F3E5AB',
+                        cream: '#FDFBF7',
+                        dark: '#2A1A18'
+                    },
+                    animation: {
+                        'strong-pulse': 'strongPulse 1.5s infinite ease-in-out',
+                        'fade-in': 'fadeIn 0.4s ease-out forwards',
+                        'ping-slow': 'ping 2s cubic-bezier(0, 0, 0.2, 1) infinite'
+                    },
+                    keyframes: {
+                        strongPulse: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '50%': { transform: 'scale(1.04)' }
+                        },
+                        fadeIn: {
+                            from: { opacity: '0', transform: 'translateY(10px)' },
+                            to: { opacity: '1', transform: 'translateY(0)' }
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+        .font-serif {
+            font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+        }
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="bg-cream min-h-screen flex flex-col text-gray-800">
+    <header class="w-full py-6 flex justify-center items-center bg-brown">
+        <div class="flex flex-col items-center">
+            <h1 class="text-3xl font-serif italic tracking-widest text-gold">Maison du Chocolat</h1>
+            <div class="h-px w-24 mt-2 bg-gold"></div>
+            <p class="text-xs tracking-widest mt-1 text-white/80 uppercase">Mestres Chocolatiers desde 1845</p>
+        </div>
+    </header>
+
+    <main class="flex-1 flex flex-col w-full relative">
+        <!-- ETAPA 1 -->
+        <section id="step-intro" class="flex-1 flex flex-col items-center justify-center p-6 max-w-2xl mx-auto text-center animate-fade-in w-full">
+            <svg class="mb-6 text-gold" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            <h2 class="text-4xl font-serif mb-4 text-gray-800">Você conhece nossa história?</h2>
+            <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                Bem-vindo à Experiência Exclusiva. Preparamos 5 perguntas sobre a tradição e excelência dos nossos chocolates.
+                Acerte pelo menos 3 perguntas e desbloqueie um <strong class="text-brown">Prêmio Especial</strong> reservado apenas para os verdadeiros apreciadores.
+            </p>
+            <button onclick="startQuiz()" class="px-10 py-4 text-lg font-semibold uppercase tracking-wider text-white transition-all transform hover:scale-105 shadow-lg bg-brown rounded">
+                Iniciar o Desafio
+            </button>
+        </section>
+
+        <!-- ETAPA 2 -->
+        <section id="step-quiz" class="hidden flex-1 flex flex-col items-center justify-center p-6 max-w-2xl mx-auto w-full animate-fade-in">
+            <div class="w-full mb-8">
+                <div class="flex justify-between text-sm uppercase tracking-widest mb-2 text-brown">
+                    <span id="quiz-progress-text">Pergunta 1 de 5</span>
+                </div>
+                <div class="w-full h-1 bg-gray-200 rounded-full overflow-hidden">
+                    <div id="quiz-progress-bar" class="h-full transition-all duration-500 bg-gold" style="width: 20%"></div>
+                </div>
+            </div>
+
+            <h3 id="quiz-question" class="text-2xl font-serif text-center mb-8 text-gray-800 leading-relaxed"></h3>
+            <div id="quiz-options" class="w-full space-y-4"></div>
+        </section>
+
+        <!-- ETAPA 3 -->
+        <section id="step-result" class="hidden flex-1 flex flex-col items-center justify-center p-6 max-w-xl mx-auto text-center animate-fade-in w-full">
+            <div id="result-success" class="hidden flex-col items-center w-full">
+                <div class="relative mb-8 flex justify-center w-full">
+                    <div class="absolute w-24 h-24 animate-ping-slow opacity-20 rounded-full bg-gold"></div>
+                    <svg class="relative z-10 text-gold" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg>
+                </div>
+                <h2 class="text-4xl font-serif mb-4 text-gray-800">Félicitations!</h2>
+                <p id="success-score-text" class="text-xl text-gray-600 mb-2">Você acertou X de Y perguntas.</p>
+                <p class="text-md text-gray-500 mb-8">
+                    Como um verdadeiro conhecedor, você acaba de desbloquear seu prêmio exclusivo.
+                    Preencha seus dados de entrega para garantir o seu presente especial.
+                </p>
+                <button onclick="showStep('form')" class="w-full px-8 py-4 text-lg font-semibold uppercase tracking-wider text-white transition-all shadow-lg flex items-center justify-center gap-2 bg-brown rounded hover:bg-opacity-90">
+                    Resgatar Meu Prêmio
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+            </div>
+
+            <div id="result-fail" class="hidden flex-col items-center w-full">
+                <svg class="mb-6 text-red-800" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+                <h2 class="text-4xl font-serif mb-4 text-gray-800">Quase lá...</h2>
+                <p id="fail-score-text" class="text-xl text-gray-600 mb-8">Você acertou X de Y perguntas. São necessários 3 acertos para liberar o prêmio exclusivo.</p>
+                <button onclick="resetQuiz()" class="px-10 py-4 text-lg font-semibold uppercase tracking-wider text-white transition-all shadow-lg bg-dark rounded hover:bg-opacity-90">
+                    Tentar Novamente
+                </button>
+            </div>
+        </section>
+
+        <!-- ETAPA 4 -->
+        <section id="step-form" class="hidden flex-1 flex flex-col p-6 max-w-2xl mx-auto w-full animate-fade-in">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-serif mb-2 text-gray-800">Detalhes do Resgate</h2>
+                <p class="text-gray-500">Onde devemos enviar sua experiência exclusiva?</p>
+            </div>
+
+            <form id="delivery-form" class="space-y-6 bg-white p-8 shadow-sm border border-gray-100 rounded-md">
+                <div class="space-y-4">
+                    <h4 class="text-sm font-bold uppercase tracking-widest border-b pb-2 text-brown border-gold">Seus Dados</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm text-gray-600 mb-1">Nome Completo</label>
+                            <input required type="text" id="input-name" class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold" />
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-600 mb-1">E-mail</label>
+                            <input required type="email" id="input-email" class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold" />
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm text-gray-600 mb-1">Telefone (WhatsApp)</label>
+                            <input required type="tel" id="input-phone" placeholder="(00) 00000-0000" class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold" />
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm text-gray-600 mb-1">CPF ou CNPJ</label>
+                            <input required type="text" id="input-document" placeholder="000.000.000-00" class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-4 pt-4">
+                    <h4 class="text-sm font-bold uppercase tracking-widest border-b pb-2 flex items-center gap-2 text-brown border-gold">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                        Endereço de Entrega
+                    </h4>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="md:col-span-1 relative">
+                            <label class="block text-sm text-gray-600 mb-1">CEP</label>
+                            <input required type="text" id="input-cep" maxlength="9" placeholder="00000-000" class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold" />
+                            <svg id="cep-loader" class="hidden absolute right-3 top-10 animate-spin text-gray-400" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm text-gray-600 mb-1">Rua / Logradouro</label>
+                            <input required type="text" id="input-street" class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold bg-gray-50" />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="col-span-1">
+                            <label class="block text-sm text-gray-600 mb-1">Número</label>
+                            <input required type="text" id="input-number" class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold" />
+                        </div>
+                        <div class="col-span-1 md:col-span-3">
+                            <label class="block text-sm text-gray-600 mb-1">Complemento</label>
+                            <input type="text" id="input-complement" placeholder="Apto, Bloco (Opcional)" class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold" />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="md:col-span-1">
+                            <label class="block text-sm text-gray-600 mb-1">Bairro</label>
+                            <input required type="text" id="input-neighborhood" class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold bg-gray-50" />
+                        </div>
+                        <div class="md:col-span-1">
+                            <label class="block text-sm text-gray-600 mb-1">Cidade</label>
+                            <input required type="text" id="input-city" class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold bg-gray-50" />
+                        </div>
+                        <div class="md:col-span-1">
+                            <label class="block text-sm text-gray-600 mb-1">Estado</label>
+                            <input required type="text" id="input-state" class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold bg-gray-50" />
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" id="btn-submit-form" class="w-full mt-6 px-8 py-4 text-lg font-semibold uppercase tracking-wider text-white transition-all shadow-md flex items-center justify-center gap-2 bg-brown rounded hover:bg-opacity-90">
+                    <span id="btn-form-text">Continuar para o Frete</span>
+                    <svg id="btn-form-loader" class="hidden animate-spin" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+                </button>
+            </form>
+        </section>
+
+        <!-- ETAPA 5 -->
+        <section id="step-checkout" class="hidden flex-1 flex flex-col items-center justify-center p-6 max-w-xl mx-auto w-full animate-fade-in text-center">
+            <div class="relative mb-6 flex justify-center w-full">
+                <div class="absolute w-24 h-24 animate-ping-slow opacity-20 rounded-full bg-gold"></div>
+                <svg class="relative z-10 text-gold" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg>
+            </div>
+
+            <h2 class="text-3xl font-serif mb-4 text-gray-800">Parabéns, <span id="checkout-first-name">Vencedor</span>! Você ganhou!</h2>
+
+            <p class="text-gray-600 mb-6 text-lg leading-relaxed">
+                Como recompensa pelo seu excelente desempenho, o seu prêmio é <strong class="text-green-600">100% gratuito</strong>.
+                Para que possamos despachar hoje mesmo para o seu endereço, será cobrada apenas a <strong class="text-gray-800">taxa de envio no valor de R$ 24,99</strong>.
+            </p>
+
+            <div class="bg-white p-6 rounded shadow-sm border border-gray-100 w-full mb-8 text-left relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-1 h-full bg-gold"></div>
+
+                <div class="flex justify-between items-center text-xl font-bold bg-gray-50 p-4 rounded border border-gray-200">
+                    <span class="text-brown">Taxa Única de Envio:</span>
+                    <span class="text-brown">R$ 24,99</span>
+                </div>
+
+                <div class="mt-4 p-3 bg-blue-50/50 text-xs text-blue-800 rounded flex items-start gap-2 border border-blue-100">
+                    <svg class="mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+                    <p>Após o pagamento da taxa, o seu pedido será processado imediatamente e você receberá o código de rastreio via e-mail e WhatsApp.</p>
+                </div>
+            </div>
+
+            <button id="btn-checkout" onclick="handlePaymentRedirect()" class="w-full px-8 py-4 text-lg font-bold uppercase tracking-wider text-white transition-all shadow-lg flex items-center justify-center gap-2 bg-brown rounded hover:bg-opacity-90 animate-strong-pulse">
+                <span id="btn-checkout-text">PAGAR TAXA DE ENVIO</span>
+                <svg id="btn-checkout-loader" class="hidden animate-spin" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+            </button>
+
+            <div id="checkout-error" class="hidden w-full mt-4 p-4 rounded border border-red-200 bg-red-50 text-red-700 text-sm text-left"></div>
+
+            <div id="pix-container" class="hidden w-full mt-6 bg-white p-6 rounded shadow-sm border border-gray-100 text-left">
+                <h3 class="text-lg font-semibold text-brown mb-3">Pagamento via Pix</h3>
+
+                <div class="flex justify-center mb-4">
+                    <img id="pix-qr-image" alt="QR Code Pix" class="w-[240px] h-[240px] border border-gray-200 rounded p-2 bg-white object-contain" />
+                </div>
+
+                <label class="block text-sm text-gray-600 mb-2">Pix Copia e Cola</label>
+                <textarea id="pix-code" readonly class="w-full min-h-[120px] p-3 border border-gray-300 rounded bg-gray-50 text-sm resize-none"></textarea>
+
+                <button type="button" onclick="copyPixCode()" class="w-full mt-4 px-6 py-3 text-sm font-semibold uppercase tracking-wider text-white transition-all shadow-md bg-brown rounded hover:bg-opacity-90">
+                    Copiar Código Pix
+                </button>
+
+                <p id="pix-expiration" class="mt-4 text-sm text-gray-600"></p>
+            </div>
+
+            <div class="mt-6 flex flex-col items-center gap-2">
+                <div class="flex gap-2 opacity-60">
+                    <img src="https://logospng.org/wp-content/uploads/pix.png" alt="Pix" class="h-5 grayscale brightness-200" />
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Mastercard_2019_logo.svg/1200px-Mastercard_2019_logo.svg.png" alt="Mastercard" class="h-5 grayscale brightness-200" />
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/2560px-Visa_Inc._logo.svg.png" alt="Visa" class="h-5 grayscale brightness-200" />
+                </div>
+                <button onclick="showStep('form')" class="text-sm text-gray-500 hover:text-gray-800 flex items-center gap-1 mt-2 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                    Voltar e alterar endereço
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-8 text-center text-sm bg-dark text-white">
+        <p class="opacity-70 mb-2">Este é um site modelo ilustrativo.</p>
+        <p class="opacity-50 text-xs px-4">Política de Privacidade • Termos de Uso • Proteção de Dados</p>
+    </footer>
+
+    <script>
+        const questions = [
+            {
+                question: "Em que ano a prestigiada marca de chocolates Lindt foi fundada na Suíça?",
+                options: ["1845", "1899", "1905", "1950"],
+                answer: 0
+            },
+            {
+                question: "Qual é o nome da nossa famosa e irresistível trufa de chocolate com recheio cremoso que derrete na boca?",
+                options: ["Excellence", "Swiss Classic", "Lindor", "Creation"],
+                answer: 2
+            },
+            {
+                question: "Qual animal dourado é o símbolo icônico da Lindt durante a Páscoa?",
+                options: ["Ovelha (Gold Sheep)", "Coelho (Gold Bunny)", "Urso (Gold Bear)", "Pintinho (Gold Chick)"],
+                answer: 1
+            },
+            {
+                question: "A linha 'Excellence' da Lindt é mundialmente famosa por qual característica principal?",
+                options: ["Chocolate branco com frutas", "Tabletes de chocolate amargo com altas porcentagens de cacau", "Chocolates em formato de bombom", "Chocolates com biscoito wafer"],
+                answer: 1
+            },
+            {
+                question: "Os criadores das receitas e guardiões da qualidade dos nossos chocolates são conhecidos como:",
+                options: ["Chefes Confeiteiros", "Maîtres Chocolatiers", "Mestres do Cacau", "Especialistas Suíços"],
+                answer: 1
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let isProcessing = false;
+
+        function onlyDigits(value = '') {
+            return String(value).replace(/\D/g, '');
+        }
+
+        function maskDocument(value = '') {
+            const digits = onlyDigits(value).slice(0, 14);
+
+            if (digits.length <= 11) {
+                return digits
+                    .replace(/^(\d{3})(\d)/, '$1.$2')
+                    .replace(/^(\d{3})\.(\d{3})(\d)/, '$1.$2.$3')
+                    .replace(/\.(\d{3})(\d)/, '.$1-$2');
+            }
+
+            return digits
+                .replace(/^(\d{2})(\d)/, '$1.$2')
+                .replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3')
+                .replace(/\.(\d{3})(\d)/, '.$1/$2')
+                .replace(/(\d{4})(\d)/, '$1-$2');
+        }
+
+        function maskCep(value = '') {
+            const digits = onlyDigits(value).slice(0, 8);
+            return digits.replace(/^(\d{5})(\d)/, '$1-$2');
+        }
+
+        function maskPhone(value = '') {
+            const digits = onlyDigits(value).slice(0, 11);
+
+            if (digits.length <= 10) {
+                return digits
+                    .replace(/^(\d{2})(\d)/g, '($1) $2')
+                    .replace(/(\d{4})(\d)/, '$1-$2');
+            }
+
+            return digits
+                .replace(/^(\d{2})(\d)/g, '($1) $2')
+                .replace(/(\d{5})(\d)/, '$1-$2');
+        }
+
+        function showCheckoutError(message) {
+            const box = document.getElementById('checkout-error');
+            box.innerText = message;
+            box.classList.remove('hidden');
+        }
+
+        function hideCheckoutError() {
+            const box = document.getElementById('checkout-error');
+            box.innerText = '';
+            box.classList.add('hidden');
+        }
+
+        function hidePixContainer() {
+            document.getElementById('pix-container').classList.add('hidden');
+            document.getElementById('pix-code').value = '';
+            document.getElementById('pix-qr-image').src = '';
+            document.getElementById('pix-expiration').innerText = '';
+        }
+
+        function copyPixCode() {
+            const pixCode = document.getElementById('pix-code').value;
+            if (!pixCode) return;
+
+            navigator.clipboard.writeText(pixCode).then(() => {
+                alert('Código Pix copiado.');
+            }).catch(() => {
+                alert('Não foi possível copiar automaticamente. Copie manualmente.');
+            });
+        }
+
+        document.getElementById('input-document').addEventListener('input', function () {
+            this.value = maskDocument(this.value);
+        });
+
+        document.getElementById('input-cep').addEventListener('input', function () {
+            this.value = maskCep(this.value);
+        });
+
+        document.getElementById('input-phone').addEventListener('input', function () {
+            this.value = maskPhone(this.value);
+        });
+
+        function showStep(stepId) {
+            const steps = ['intro', 'quiz', 'result', 'form', 'checkout'];
+            steps.forEach((s) => {
+                document.getElementById('step-' + s).classList.add('hidden');
+            });
+
+            document.getElementById('step-' + stepId).classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function startQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            renderQuiz();
+            showStep('quiz');
+        }
+
+        function resetQuiz() {
+            startQuiz();
+        }
+
+        function renderQuiz() {
+            const q = questions[currentQuestion];
+
+            document.getElementById('quiz-progress-text').innerText = `Pergunta ${currentQuestion + 1} de ${questions.length}`;
+            document.getElementById('quiz-progress-bar').style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+            document.getElementById('quiz-question').innerText = q.question;
+
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full p-4 text-left text-lg border-2 border-gray-200 rounded text-gray-700 transition-all flex items-center justify-between hover:border-gold hover:bg-gray-50 option-btn';
+                btn.onclick = () => handleAnswer(index, btn);
+
+                btn.innerHTML = `
+                    <span>${opt}</span>
+                    <svg class="chevron-icon hidden text-brown" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                `;
+
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function handleAnswer(selectedIndex, btnElement) {
+            if (isProcessing) return;
+            isProcessing = true;
+
+            const allBtns = document.querySelectorAll('.option-btn');
+            allBtns.forEach((b) => (b.disabled = true));
+
+            btnElement.classList.remove('border-gray-200', 'hover:bg-gray-50', 'text-gray-700');
+            btnElement.classList.add('border-gold', 'bg-lightGold', 'text-brown');
+            btnElement.querySelector('.chevron-icon').classList.remove('hidden');
+
+            if (selectedIndex === questions[currentQuestion].answer) {
+                score++;
+            }
+
+            setTimeout(() => {
+                isProcessing = false;
+
+                if (currentQuestion < questions.length - 1) {
+                    currentQuestion++;
+                    renderQuiz();
+                } else {
+                    finishQuiz();
+                }
+            }, 600);
+        }
+
+        function finishQuiz() {
+            const isWinner = score >= 3;
+
+            document.getElementById('result-success').classList.add('hidden');
+            document.getElementById('result-fail').classList.add('hidden');
+
+            if (isWinner) {
+                document.getElementById('success-score-text').innerText = `Você acertou ${score} de ${questions.length} perguntas.`;
+                document.getElementById('result-success').classList.remove('hidden');
+                document.getElementById('result-success').classList.add('flex');
+            } else {
+                document.getElementById('fail-score-text').innerText = `Você acertou ${score} de ${questions.length} perguntas. São necessários 3 acertos para liberar o prêmio exclusivo.`;
+                document.getElementById('result-fail').classList.remove('hidden');
+                document.getElementById('result-fail').classList.add('flex');
+            }
+
+            showStep('result');
+        }
+
+        const inputCep = document.getElementById('input-cep');
+        const cepLoader = document.getElementById('cep-loader');
+
+        inputCep.addEventListener('blur', async function () {
+            const cep = onlyDigits(this.value);
+
+            if (cep.length === 8) {
+                cepLoader.classList.remove('hidden');
+
+                try {
+                    const response = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+                    const data = await response.json();
+
+                    if (!data.erro) {
+                        document.getElementById('input-street').value = data.logradouro || '';
+                        document.getElementById('input-neighborhood').value = data.bairro || '';
+                        document.getElementById('input-city').value = data.localidade || '';
+                        document.getElementById('input-state').value = data.uf || '';
+                    }
+                } catch (error) {
+                    console.error('Erro ao buscar CEP:', error);
+                } finally {
+                    cepLoader.classList.add('hidden');
+                }
+            }
+        });
+
+        document.getElementById('delivery-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const btnSubmit = document.getElementById('btn-submit-form');
+            const btnText = document.getElementById('btn-form-text');
+            const btnLoader = document.getElementById('btn-form-loader');
+
+            btnSubmit.disabled = true;
+            btnSubmit.classList.add('opacity-70');
+            btnText.innerText = 'A Processar...';
+            btnLoader.classList.remove('hidden');
+
+            setTimeout(() => {
+                const fullName = document.getElementById('input-name').value;
+                const firstName = fullName.split(' ')[0] || 'Vencedor';
+                document.getElementById('checkout-first-name').innerText = firstName;
+
+                btnSubmit.disabled = false;
+                btnSubmit.classList.remove('opacity-70');
+                btnText.innerText = 'Continuar para o Frete';
+                btnLoader.classList.add('hidden');
+
+                showStep('checkout');
+            }, 700);
+        });
+
+         async function safeReadResponse(response) {
+        const text = await response.text();
+
+        if (!text) {
+            return {};
+        }
+
+        try {
+            return JSON.parse(text);
+        } catch (error) {
+            throw new Error(`Resposta inválida do servidor (${response.status}).`);
+        }
+    }
+
+    async function handlePaymentRedirect() {
+        const btnCheckout = document.getElementById('btn-checkout');
+        const btnText = document.getElementById('btn-checkout-text');
+        const btnLoader = document.getElementById('btn-checkout-loader');
+
+        hideCheckoutError();
+
+        btnCheckout.disabled = true;
+        btnCheckout.classList.remove('animate-strong-pulse');
+        btnText.innerText = 'Gerando Pix...';
+        btnLoader.classList.remove('hidden');
+
+        const payload = {
+            name: document.getElementById('input-name').value.trim(),
+            email: document.getElementById('input-email').value.trim(),
+            phone: document.getElementById('input-phone').value.trim(),
+            document: document.getElementById('input-document').value.trim(),
+            zipcode: document.getElementById('input-cep').value.trim(),
+            street: document.getElementById('input-street').value.trim(),
+            number: document.getElementById('input-number').value.trim(),
+            complement: document.getElementById('input-complement').value.trim(),
+            neighborhood: document.getElementById('input-neighborhood').value.trim(),
+            city: document.getElementById('input-city').value.trim(),
+            state: document.getElementById('input-state').value.trim(),
+            score: score
+        };
+
+        try {
+            // Se estiver no Live Server (5500), chama o backend em 3000.
+            // Se estiver rodando pelo Express, usa a rota relativa.
+            const apiUrl =
+                window.location.port === '5500'
+                    ? 'http://127.0.0.1:3000/api/criar-pix'
+                    : '/api/criar-pix';
+
+            const response = await fetch(apiUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            });
+
+            const result = await safeReadResponse(response);
+
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || 'Não foi possível gerar o Pix.');
+            }
+
+            const pixCode = result.pixCode;
+            if (!pixCode) {
+                throw new Error('A OnePay não retornou o código Pix.');
+            }
+
+            document.getElementById('pix-code').value = pixCode;
+            document.getElementById('pix-qr-image').src =
+                `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(pixCode)}`;
+
+            if (result.expiresAt) {
+                document.getElementById('pix-expiration').innerText =
+                    `Expira em: ${new Date(result.expiresAt).toLocaleString('pt-BR')}`;
+            } else {
+                document.getElementById('pix-expiration').innerText = '';
+            }
+
+            document.getElementById('pix-container').classList.remove('hidden');
+
+            btnText.innerText = 'PIX GERADO';
+            btnLoader.classList.add('hidden');
+        } catch (error) {
+            btnCheckout.disabled = false;
+            btnText.innerText = 'PAGAR TAXA DE ENVIO';
+            btnLoader.classList.add('hidden');
+            btnCheckout.classList.add('animate-strong-pulse');
+
+            showCheckoutError(error.message || 'Erro ao gerar cobrança Pix.');
+        }
+    }
+</script>
+</body>
+</html>

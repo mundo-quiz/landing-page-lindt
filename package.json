@@ -1,0 +1,15 @@
+{
+  "name": "landing-page-lindt-onepay",
+  "version": "1.0.0",
+  "description": "Landing page com integração OnePay Pix",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "type": "commonjs",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1"
+  }
+}
